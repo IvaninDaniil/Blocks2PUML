@@ -1,0 +1,15 @@
+[package]
+name = "plantuml_visual_editor_backend"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.7.9", features = ["macros", "ws"] }
+chrono = { version = "0.4.39", features = ["serde"] }
+futures = "0.3.31"
+reqwest = { version = "0.12.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.138"
+tokio = { version = "1.43.0", features = ["full"] }
+tower-http = { version = "0.6.2", features = ["cors", "trace"] }
+uuid = { version = "1.12.1", features = ["v4", "serde"] }

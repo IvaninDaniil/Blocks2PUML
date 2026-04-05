@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiagramDocument",
+  "type": "object",
+  "properties": {
+    "id": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "direction": { "enum": ["LR", "TB"] },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": ["string", "null"] },
+          "parentId": { "type": ["string", "null"] },
+          "extent": { "type": ["string", "null"] },
+          "width": { "type": ["number", "null"] },
+          "height": { "type": ["number", "null"] },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            },
+            "required": ["x", "y"]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "kind": { "type": "string" },
+              "width": { "type": ["number", "null"] },
+              "height": { "type": ["number", "null"] }
+            },
+            "required": ["label", "kind"]
+          }
+        },
+        "required": ["id", "position", "data"]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "label": { "type": ["string", "null"] },
+          "relation": { "type": ["string", "null"] },
+          "hidden": { "type": "boolean" }
+        },
+        "required": ["id", "source", "target"]
+      }
+    }
+  },
+  "required": ["name", "direction", "nodes", "edges"]
+}
